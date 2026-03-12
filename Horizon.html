@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Horizon Courts</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #1a1f2e;
+    --navy: #1e2740;
+    --blue-accent: #3b82f6;
+    --sky: #60a5fa;
+    --light-bg: #f5f6f8;
+    --white: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --text-light: #9ca3af;
+    --radius: 18px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #e8eaf0;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 30px 16px;
+  }
+
+  .page-wrapper {
+    background: var(--white);
+    width: 100%;
+    max-width: 960px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.15);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 36px;
+    background: var(--white);
+  }
+
+  .nav-logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--text-main); }
+
+  .btn-book {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity .2s;
+  }
+
+  .btn-book:hover { opacity: 0.85; }
+
+  .hero {
+    margin: 0 16px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    min-height: 340px;
+    background: linear-gradient(135deg, #4fa3d1 0%, #2e7fb8 30%, #1a5fa0 60%, #2d4a8a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 30% 20%, rgba(255,255,255,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 60% at 70% 10%, rgba(180,220,255,0.3) 0%, transparent 60%),
+      linear-gradient(180deg, #87ceeb 0%, #5ba8d4 40%, #2e7fb8 70%, #1a4f8a 100%);
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(180deg, transparent 0%, rgba(26,79,138,0.4) 100%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 48px 24px 60px;
+    max-width: 560px;
+  }
+
+  .hero-content h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 14px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.2);
+  }
+
+  .hero-content p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.65;
+    margin-bottom: 28px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: var(--white);
+    padding: 13px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.35); }
+
+  .hero-coaches {
+    position: absolute;
+    bottom: 18px;
+    left: 28px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .avatars {
+    display: flex;
+  }
+
+  .avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid white;
+    margin-left: -8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #64748b, #94a3b8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: white; font-weight: 600;
+  }
+
+  .avatar:first-child { margin-left: 0; background: linear-gradient(135deg, #3b82f6, #6366f1); }
+  .avatar:nth-child(2) { background: linear-gradient(135deg, #10b981, #3b82f6); }
+  .avatar:nth-child(3) { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+
+  .coaches-text {
+    font-size: 11px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.3;
+  }
+
+  .coaches-text strong { display: block; font-weight: 600; }
+
+  .hero-socials {
+    position: absolute;
+    bottom: 18px;
+    right: 28px;
+    z-index: 3;
+    display: flex;
+    gap: 14px;
+  }
+
+  .hero-socials a {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .hero-socials a::after { content: '↗'; font-size: 9px; }
+
+  .about-section {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    padding: 48px 36px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .section-label {
+    font-size: 12px;
+    color: var(--text-light);
+    font-weight: 400;
+    padding-top: 4px;
+  }
+
+  .about-text {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-main);
+    max-width: 520px;
+  }
+
+  .about-text span { color: var(--text-muted); font-weight: 400; }
+
+  .cards-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 0 16px 36px;
+  }
+
+  .card-courts {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-courts::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .court-icon {
+    font-size: 24px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .card-courts p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .card-courts p strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .game-mode-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .toggle {
+    width: 40px; height: 22px;
+    background: var(--blue-accent);
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 3px;
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    transition: left .2s;
+  }
+
+  .toggle.on::after { left: 21px; }
+
+  .toggle-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .card-lessons {
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    min-height: 240px;
+    background: linear-gradient(135deg, #2e7fb8 0%, #1a4f8a 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .card-lessons-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(100,180,240,0.4) 0%, transparent 60%),
+      linear-gradient(180deg, #4a9ece 0%, #1a5fa0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .person-silhouette {
+    width: 90px;
+    height: 160px;
+    position: relative;
+    margin-top: -20px;
+  }
+
+  .person-silhouette::before {
+    content: '🧍';
+    font-size: 80px;
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    filter: brightness(0) saturate(100%) invert(40%) sepia(50%) saturate(400%) hue-rotate(190deg);
+  }
+
+  .lessons-badge {
+    position: absolute;
+    bottom: 18px;
+    left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 50px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  .card-stats {
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .stat-big {
+    font-family: 'Sora', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .stat-big span { font-size: 36px; }
+
+  .stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .stat-sublabel {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 16px;
+  }
+
+  .skill-bars { display: flex; flex-direction: column; gap: 10px; }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 28px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-name { font-size: 11.5px; color: var(--text-muted); }
+
+  .dots {
+    display: flex;
+    gap: 3px;
+  }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blue-accent);
+  }
+
+  .dot.empty { background: #e5e7eb; }
+
+  .skill-count { font-size: 11.5px; color: var(--text-muted); text-align: right; }
+
+  .numbers-section {
+    padding: 16px 36px 48px;
+  }
+
+  .numbers-label {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    text-align: center;
+  }
+
+  .number-val {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -1.5px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .number-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .services-section {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 32px;
+    padding: 48px 36px;
+    background: var(--light-bg);
+    margin: 0 16px 24px;
+    border-radius: var(--radius);
+  }
+
+  .services-left .section-label { margin-bottom: 18px; display: block; }
+
+  .services-left h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-main);
+    margin-bottom: 28px;
+  }
+
+  .btn-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--navy);
+    color: var(--white);
+    padding: 11px 22px;
+    border-radius: 50px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity .2s;
+  }
+
+  .btn-explore:hover { opacity: 0.85; }
+
+  .services-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .service-card {
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    min-height: 200px;
+  }
+
+  .service-card-bg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+  }
+
+  .service-card.training .service-card-bg {
+    background: linear-gradient(135deg, #c8a882 0%, #a0785a 100%);
+  }
+
+  .service-card.court .service-card-bg {
+    background: linear-gradient(135deg, #6aab5e 0%, #4a8a40 100%);
+  }
+
+  .service-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.55) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+  }
+
+  .service-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .service-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+  }
+
+  .service-arrow {
+    position: absolute;
+    bottom: 14px; right: 14px;
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: white;
+  }
+
+  .court-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding: 12px 0;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .nav-arrows {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .arrow-btn {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid #d1d5db;
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: background .2s;
+  }
+
+  .arrow-btn:hover { background: var(--light-bg); }
+
+  .footer-pad { height: 32px; }
+
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <nav>
+    <div class="nav-logo">Horizon Courts</div>
+    <ul class="nav-links">
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Coaches</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">Contacts</a></li>
+    </ul>
+    <button class="btn-book">Book now ↗</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Unleash Your Inner Champion Today. All In One Place.</h1>
+      <p>Join the ultimate tennis experience — where passion meets performance, and every swing brings you closer to victory.</p>
+      <button class="btn-hero">Start your own journey</button>
+    </div>
+
+    <div class="hero-coaches">
+      <div class="avatars">
+        <div class="avatar">A</div>
+        <div class="avatar">B</div>
+        <div class="avatar">C</div>
+      </div>
+      <div class="coaches-text">
+        <strong>Train with real professionals.</strong>
+        Get the real results.
+      </div>
+    </div>
+
+    <div class="hero-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Tik Tok</a>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="section-label">About Horizon</div>
+    <div class="about-text">
+      At Horizon, we don't just play tennis — we live it. Since 2021, our club has been a home for players of all levels, from eager beginners to seasoned pros.
+    </div>
+  </div>
+
+  <div class="cards-row">
+
+    <div class="card-courts">
+      <span class="court-icon">🏟️</span>
+      <p>
+        Professional hard courts with tournament-grade lighting &amp; climate control — play in <strong>perfect conditions, in any season.</strong>
+      </p>
+      <div class="game-mode-toggle">
+        <div class="toggle on"></div>
+        <span class="toggle-label">Game Mode</span>
+      </div>
+    </div>
+
+    <div class="card-lessons">
+      <div class="card-lessons-bg">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:0;margin-top:10px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.25);"></div>
+          <div style="width:52px;height:80px;background:rgba(255,255,255,0.2);border-radius:8px 8px 0 0;margin-top:4px;"></div>
+          <div style="display:flex;gap:8px;">
+            <div style="width:20px;height:60px;background:rgba(255,255,255,0.2);border-radius:0 0 6px 6px;"></div>
+            <div style="width:20px;height:60px;background:rgba(255,255,255,0.2);border-radius:0 0 6px 6px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lessons-badge">Private &amp; Group Lessons</div>
+    </div>
+
+    <div class="card-stats">
+      <div>
+        <div class="stat-big">100<span>+</span></div>
+        <div class="stat-label">Pro Coaches</div>
+        <div class="stat-sublabel">Certified professionals ready to boost your game from first serve to tournament level.</div>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-row">
+          <span class="skill-name">Beginner</span>
+          <div class="dots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot empty"></div><div class="dot empty"></div>
+          </div>
+          <span class="skill-count">55</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Intermediate</span>
+          <div class="dots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot empty"></div><div class="dot empty"></div><div class="dot empty"></div><div class="dot empty"></div>
+          </div>
+          <span class="skill-count">40</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Advanced</span>
+          <div class="dots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot empty"></div><div class="dot empty"></div>
+            <div class="dot empty"></div><div class="dot empty"></div><div class="dot empty"></div><div class="dot empty"></div>
+          </div>
+          <span class="skill-count">35</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="numbers-section">
+    <p class="numbers-label">A few more facts about us in numbers</p>
+    <div class="numbers-grid">
+      <div class="number-item">
+        <div class="number-val">12 000+</div>
+        <div class="number-desc">Hours of play annually</div>
+      </div>
+      <div class="number-item">
+        <div class="number-val">89%</div>
+        <div class="number-desc">Player Retention Rate</div>
+      </div>
+      <div class="number-item">
+        <div class="number-val">1,200+</div>
+        <div class="number-desc">Active Members</div>
+      </div>
+      <div class="number-item">
+        <div class="number-val">125+</div>
+        <div class="number-desc">Annual Tournaments</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="services-section">
+    <div class="services-left">
+      <span class="section-label">Services</span>
+      <h2>Explore our full range of coaching, training, and tennis experiences. From first serve to match point — we've got the right program for you.</h2>
+      <button class="btn-explore">Explore More ↗</button>
+    </div>
+
+    <div>
+      <div class="services-cards">
+        <div class="service-card training">
+          <div class="service-card-bg">🎾</div>
+          <div class="service-card-overlay">
+            <div class="service-tag">Training Programs</div>
+            <div class="service-title">Programs designed for all ages and abilities.</div>
+          </div>
+          <div class="service-arrow">↗</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="service-card court" style="min-height:150px;">
+            <div class="service-card-bg">🎾</div>
+            <div class="service-card-overlay">
+              <div class="service-tag">Court Access</div>
+              <div class="service-title">Hourly Court Rental</div>
+            </div>
+          </div>
+          <p class="court-desc">Step into a space built for players — to grow, compete, and thrive.</p>
+          <div class="nav-arrows">
+            <button class="arrow-btn">←</button>
+            <button class="arrow-btn">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-pad"></div>
+</div>
+</body>
+</html>

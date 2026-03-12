@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Plants Avenue – Bring The Nature Close To You</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --green-dark:#1a3a2a;
+  --green-mid:#2d5a3d;
+  --green-btn:#2a4a35;
+  --cream:#f5f0e8;
+  --cream-light:#faf7f2;
+  --rust:#c85a1e;
+  --rust-light:#e06a2a;
+  --white:#ffffff;
+  --text:#1a2e1a;
+  --muted:#6b7b6b;
+  --border:#e0d8cc;
+  --accent-pill:#e8f0e4;
+  --radius:12px;
+  --shadow:0 6px 30px rgba(26,58,42,0.10);
+  --shadow-sm:0 2px 12px rgba(26,58,42,0.08);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#b85218;
+  color:var(--text);
+  line-height:1.6;
+}
+
+.site{
+  max-width:1080px;
+  margin:0 auto;
+  background:var(--cream-light);
+  box-shadow:0 0 80px rgba(0,0,0,0.3);
+  overflow:hidden;
+}
+
+nav{
+  background:var(--green-dark);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 48px;
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  font-weight:600;
+  font-size:15px;
+}
+
+.nav-logo .leaf{font-size:18px;}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+  list-style:none;
+}
+
+.nav-links a{
+  color:rgba(255,255,255,0.78);
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:400;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--white);}
+
+.nav-icons{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  color:rgba(255,255,255,0.78);
+  font-size:16px;
+  cursor:pointer;
+}
+
+.hero{
+  background:var(--green-dark);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:60px 48px 0;
+  min-height:360px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  right:0;top:0;
+  width:50%;height:100%;
+  background:var(--cream);
+  clip-path:ellipse(85% 90% at 85% 50%);
+  z-index:0;
+}
+
+.hero-text{
+  position:relative;
+  z-index:2;
+}
+
+.hero-text h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,4.5vw,52px);
+  font-weight:700;
+  color:var(--white);
+  line-height:1.1;
+  margin-bottom:16px;
+}
+
+.hero-text p{
+  font-size:13px;
+  color:rgba(255,255,255,0.65);
+  line-height:1.7;
+  max-width:320px;
+  margin-bottom:28px;
+}
+
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--rust);
+  color:var(--white);
+  padding:12px 26px;
+  border-radius:50px;
+  font-size:13px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:background .2s, transform .15s;
+}
+.btn-primary:hover{background:var(--rust-light);transform:translateY(-1px);}
+
+.hero-visual{
+  position:relative;
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  padding-bottom:0;
+}
+
+.plant-big{
+  width:200px;
+  height:280px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+}
+
+.plant-big .pot{
+  position:absolute;
+  bottom:0;
+  width:70px;height:55px;
+  background:linear-gradient(180deg,#6b4c3a,#4a3025);
+  border-radius:4px 4px 8px 8px;
+  z-index:2;
+}
+
+.plant-big .pot::before{
+  content:'';
+  position:absolute;
+  top:-6px;left:-8px;right:-8px;
+  height:12px;
+  background:#7a5a44;
+  border-radius:4px;
+}
+
+.plant-big .stem{
+  position:absolute;
+  bottom:55px;
+  width:8px;
+  height:100px;
+  background:linear-gradient(180deg,#3a6e3a,#2d5a2d);
+  border-radius:4px;
+  z-index:2;
+}
+
+.leaf-node{
+  position:absolute;
+  border-radius:50% 10% 50% 10%;
+  background:linear-gradient(135deg,#4a8c3a,#2d6a25);
+  transform-origin:bottom center;
+}
+
+/* Price badge */
+.price-badge{
+  position:absolute;
+  top:40px;right:20px;
+  background:var(--rust);
+  color:white;
+  border-radius:50%;
+  width:54px;height:54px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  font-weight:700;
+  line-height:1;
+  z-index:10;
+  box-shadow:0 4px 14px rgba(200,90,30,0.4);
+}
+
+.price-badge .from{font-size:8px;font-weight:400;opacity:0.85;}
+.price-badge .amt{font-family:'Playfair Display',serif;font-size:20px;}
+
+.trust-bar{
+  background:var(--cream);
+  display:flex;
+  justify-content:space-around;
+  padding:22px 48px;
+  border-bottom:1px solid var(--border);
+  gap:20px;
+}
+
+.trust-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.trust-icon{
+  font-size:22px;
+  color:var(--green-mid);
+}
+
+.trust-text strong{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text);
+}
+
+.trust-text span{
+  font-size:11.5px;
+  color:var(--muted);
+}
+
+.categories-section{
+  padding:60px 48px 40px;
+  background:var(--cream-light);
+}
+
+.categories-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.cat-card{
+  background:var(--cream);
+  border-radius:16px;
+  padding:28px 28px 0;
+  overflow:hidden;
+  position:relative;
+  min-height:180px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+}
+
+.cat-card .cat-label{
+  font-size:10px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-bottom:6px;
+}
+
+.cat-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,2.5vw,28px);
+  font-weight:600;
+  color:var(--text);
+  line-height:1.2;
+  margin-bottom:14px;
+}
+
+.btn-cat{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--green-dark);
+  color:var(--white);
+  padding:8px 18px;
+  border-radius:50px;
+  font-size:11.5px;
+  font-weight:500;
+  border:none;
+  cursor:pointer;
+  margin-bottom:24px;
+  font-family:'DM Sans',sans-serif;
+  transition:background .2s;
+}
+.btn-cat:hover{background:var(--green-mid);}
+
+.cat-plant{
+  align-self:flex-end;
+  flex-shrink:0;
+}
+
+.plant-small-img{
+  width:90px;height:110px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  font-size:72px;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,0.15));
+}
+
+.products-section{
+  padding:60px 48px;
+  background:var(--white);
+}
+
+.section-header{
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.section-header h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3vw,34px);
+  font-weight:600;
+  color:var(--text);
+  margin-bottom:16px;
+}
+
+.filter-tabs{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+}
+
+.tab{
+  padding:7px 18px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:500;
+  cursor:pointer;
+  border:1.5px solid var(--border);
+  background:none;
+  color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  transition:all .2s;
+}
+
+.tab.active{
+  background:var(--green-dark);
+  color:var(--white);
+  border-color:var(--green-dark);
+}
+
+.tab:hover:not(.active){background:var(--accent-pill);color:var(--text);}
+
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:32px;
+}
+
+.product-card{
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:var(--cream-light);
+  transition:transform .2s, box-shadow .2s;
+  cursor:pointer;
+}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+
+.product-img{
+  height:160px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:80px;
+  position:relative;
+}
+
+.product-img.bg-green{background:linear-gradient(135deg,#c8d8b8,#a8c898);}
+.product-img.bg-cream{background:linear-gradient(135deg,#e8e0d0,#d8d0c0);}
+.product-img.bg-sage{background:linear-gradient(135deg,#d0dbc8,#b8c8a8);}
+
+.wishlist-btn{
+  position:absolute;
+  top:10px;right:10px;
+  width:28px;height:28px;
+  border-radius:50%;
+  background:var(--white);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:var(--shadow-sm);
+  transition:background .2s;
+}
+.wishlist-btn:hover{background:var(--rust);color:white;}
+
+.product-info{padding:14px 16px;}
+
+.product-name{
+  font-size:13.5px;
+  font-weight:500;
+  color:var(--text);
+  margin-bottom:4px;
+}
+
+.product-price{
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+  font-weight:700;
+  color:var(--green-dark);
+}
+
+.grow-banner{
+  background:var(--green-dark);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:52px 48px;
+  gap:32px;
+  position:relative;
+  overflow:hidden;
+}
+
+.grow-banner::before{
+  content:'';
+  position:absolute;
+  right:160px;top:0;bottom:0;
+  width:1px;
+  background:rgba(255,255,255,0.08);
+}
+
+.grow-left h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(24px,3vw,34px);
+  font-weight:700;
+  color:var(--white);
+  line-height:1.2;
+  margin-bottom:16px;
+}
+
+.grow-left p{
+  font-size:13px;
+  color:rgba(255,255,255,0.6);
+  line-height:1.7;
+  margin-bottom:24px;
+}
+
+.grow-visual{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+}
+
+.care-section{
+  padding:72px 48px;
+  background:var(--cream-light);
+}
+
+.care-section .section-header{
+  text-align:left;
+  margin-bottom:12px;
+}
+
+.care-section .section-header h2{
+  text-align:left;
+  font-size:clamp(22px,2.8vw,30px);
+}
+
+.care-intro{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:40px;
+}
+
+.care-steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-bottom:52px;
+}
+
+.care-step{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.care-icon{
+  width:44px;height:44px;
+  border-radius:50%;
+  background:var(--green-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  flex-shrink:0;
+}
+
+.care-step h4{
+  font-size:15px;
+  font-weight:600;
+  color:var(--text);
+}
+
+.care-step p{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.65;
+}
+
+.grow-together{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:32px;
+  align-items:center;
+  background:var(--cream);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.grow-together-img{
+  height:260px;
+  background:linear-gradient(135deg,#2a5a2a,#1a3a1a);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:100px;
+}
+
+.grow-together-text{
+  padding:32px;
+}
+
+.grow-together-text h3{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,2.2vw,24px);
+  font-weight:600;
+  line-height:1.3;
+  margin-bottom:14px;
+  color:var(--text);
+}
+
+.grow-together-text p{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.btn-read{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--rust);
+  color:white;
+  padding:10px 22px;
+  border-radius:50px;
+  font-size:12.5px;
+  font-weight:500;
+  border:none;
+  cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  transition:background .2s;
+}
+.btn-read:hover{background:var(--rust-light);}
+
+.instagram-section{
+  padding:72px 48px;
+  background:var(--white);
+  text-align:center;
+}
+
+.instagram-section h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,2.8vw,30px);
+  font-weight:600;
+  margin-bottom:32px;
+  color:var(--text);
+}
+
+.insta-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.insta-tile{
+  aspect-ratio:1;
+  border-radius:var(--radius);
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+}
+
+.insta-tile::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(26,58,42,0);
+  transition:background .25s;
+}
+
+.insta-tile:hover::after{background:rgba(26,58,42,0.35);}
+
+.insta-bg{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:60px;
+}
+
+.insta-bg.i1{background:linear-gradient(135deg,#2a5a2a,#4a8a3a);}
+.insta-bg.i2{background:linear-gradient(135deg,#3a7a30,#2a5a20);}
+.insta-bg.i3{background:linear-gradient(135deg,#c8a060,#a07840);}
+.insta-bg.i4{background:linear-gradient(135deg,#4a7a3a,#2a5a28);}
+
+.newsletter-section{
+  background:var(--green-dark);
+  padding:52px 48px;
+  text-align:center;
+}
+
+.newsletter-section h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,2.5vw,26px);
+  font-weight:600;
+  color:var(--white);
+  margin-bottom:8px;
+}
+
+.newsletter-section p{
+  font-size:13px;
+  color:rgba(255,255,255,0.55);
+  margin-bottom:24px;
+}
+
+.email-form{
+  display:flex;
+  max-width:400px;
+  margin:0 auto;
+  background:rgba(255,255,255,0.1);
+  border-radius:50px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+.email-form input{
+  flex:1;
+  background:none;
+  border:none;
+  padding:13px 20px;
+  color:var(--white);
+  font-size:13.5px;
+  font-family:'DM Sans',sans-serif;
+  outline:none;
+}
+
+.email-form input::placeholder{color:rgba(255,255,255,0.4);}
+
+.email-form button{
+  background:var(--rust);
+  border:none;
+  padding:12px 20px;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:background .2s;
+  border-radius:0 50px 50px 0;
+}
+
+.email-form button:hover{background:var(--rust-light);}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{
+  background:var(--green-dark);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:48px 48px 32px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:40px;
+}
+
+.footer-brand .logo{
+  font-weight:700;
+  color:var(--white);
+  font-size:16px;
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.footer-brand p{
+  font-size:12.5px;
+  color:rgba(255,255,255,0.45);
+  line-height:1.7;
+  max-width:220px;
+  margin-bottom:18px;
+}
+
+.footer-contact{
+  font-size:12px;
+  color:rgba(255,255,255,0.45);
+  line-height:2;
+}
+
+.footer-socials{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+}
+
+.social-btn{
+  width:32px;height:32px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;
+  color:rgba(255,255,255,0.6);
+  cursor:pointer;
+  text-decoration:none;
+  transition:all .2s;
+}
+.social-btn:hover{background:var(--rust);border-color:var(--rust);color:white;}
+
+.footer-col h4{
+  font-size:14px;
+  font-weight:600;
+  color:var(--white);
+  margin-bottom:16px;
+}
+
+.footer-col ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.footer-col ul li a{
+  font-size:12.5px;
+  color:rgba(255,255,255,0.45);
+  text-decoration:none;
+  transition:color .2s;
+}
+.footer-col ul li a:hover{color:var(--white);}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding-top:20px;
+  font-size:11.5px;
+  color:rgba(255,255,255,0.3);
+  text-align:center;
+}
+
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .nav-links{display:none;}
+  .hero{grid-template-columns:1fr;padding:48px 20px 0;min-height:auto;}
+  .hero::before{display:none;}
+  .hero-text h1{color:var(--white);}
+  .trust-bar{flex-direction:column;padding:20px;gap:16px;}
+  .categories-section,.products-section,.grow-banner,.care-section,.instagram-section,.newsletter-section,footer{padding:48px 20px;}
+  .categories-grid{grid-template-columns:1fr;}
+  .products-grid{grid-template-columns:repeat(2,1fr);}
+  .grow-banner{grid-template-columns:1fr;}
+  .care-steps{grid-template-columns:1fr;}
+  .grow-together{grid-template-columns:1fr;}
+  .insta-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="site">
+
+  <nav>
+    <div class="nav-logo">
+      <span class="leaf">🌿</span> Plants Avenue
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <span>♡</span>
+      <span>🔍</span>
+      <span>👤</span>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Bring The Nature Close To You</h1>
+      <p>Enhance your space with our indoor and rare plants. Experience the calming effect of greenery, right at home.</p>
+      <button class="btn-primary">Discover Now ↗</button>
+    </div>
+    <div class="hero-visual">
+      <div class="price-badge">
+        <span class="from">Price</span>
+        <span class="amt">$8</span>
+      </div>
+      <div style="font-size:180px;filter:drop-shadow(0 20px 40px rgba(0,0,0,0.25));line-height:1;padding-bottom:0;transform:translateY(8px);">🌳</div>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="trust-item">
+      <div class="trust-icon">🚚</div>
+      <div class="trust-text">
+        <strong>Free Delivery</strong>
+        <span>On all orders above $40</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div>
+      <div class="trust-text">
+        <strong>Safe Payment</strong>
+        <span>Don't worry about your information</span>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🌱</div>
+      <div class="trust-text">
+        <strong>Friendly Services</strong>
+        <span>We have a quality guarantee to ensure you enjoy</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="categories-section">
+    <div class="categories-grid">
+      <div class="cat-card">
+        <div>
+          <div class="cat-label">Big Sale Products</div>
+          <h3>Indoor<br/>Plants</h3>
+          <button class="btn-cat">Shop Now →</button>
+        </div>
+        <div class="cat-plant">
+          <div class="plant-small-img">🌵</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div>
+          <div class="cat-label">Top Products</div>
+          <h3>Herbal<br/>Plants</h3>
+          <button class="btn-cat">Shop Now →</button>
+        </div>
+        <div class="cat-plant">
+          <div class="plant-small-img">🌿</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="products-section">
+    <div class="section-header">
+      <h2>Our Products</h2>
+      <div class="filter-tabs">
+        <button class="tab active">What's New</button>
+        <button class="tab">Best Sellers</button>
+        <button class="tab">Customer Favorites</button>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img bg-green">
+          🌱
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Homalomena Rubescens</div>
+          <div class="product-price">$4.00</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bg-cream">
+          🪴
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Uccula Grandis</div>
+          <div class="product-price">$4.00</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bg-sage">
+          🌳
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Fiddle Leaf Fig</div>
+          <div class="product-price">$4.00</div>
+        </div>
+      </div>
+      <!-- Row 2 -->
+      <div class="product-card">
+        <div class="product-img bg-sage">
+          🌿
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Homalomena Rubescens</div>
+          <div class="product-price">$4.00</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bg-green">
+          🪴
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Uccula Grandis</div>
+          <div class="product-price">$4.00</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img bg-cream">
+          🌱
+          <button class="wishlist-btn">♡</button>
+        </div>
+        <div class="product-info">
+          <div class="product-name">Fiddle Leaf Fig</div>
+          <div class="product-price">$4.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grow-banner">
+    <div class="grow-left">
+      <h2>Grow Plant For A Better Life</h2>
+      <p>Cultivating plants enhances well-being and contributes to a healthier environment, building a more fulfilling life.</p>
+      <button class="btn-primary">Read More →</button>
+    </div>
+    <div class="grow-visual">🌿</div>
+  </div>
+
+  <div class="care-section">
+    <div class="section-header">
+      <h2>Steps to start taking care of your plants</h2>
+    </div>
+    <p class="care-intro">The right solution for the care of green and smart plants</p>
+
+    <div class="care-steps">
+      <div class="care-step">
+        <div class="care-icon">💧</div>
+        <h4>Humidity Control</h4>
+        <p>Effective humidity control is essential for plant growth, ensuring optimal hydration, preventing issues, and supporting overall health.</p>
+      </div>
+      <div class="care-step">
+        <div class="care-icon">🐛</div>
+        <h4>Pest Anticipation</h4>
+        <p>Implementing proactive pest-anticipation measures is essential to safeguard and ensure the well-being of plants.</p>
+      </div>
+      <div class="care-step">
+        <div class="care-icon">✂️</div>
+        <h4>Pruning Weeds</h4>
+        <p>Taking care of plants involves diligently managing unwanted weeds to ensure the plant's well-being.</p>
+      </div>
+    </div>
+
+    <div class="grow-together">
+      <div class="grow-together-img">🌿</div>
+      <div class="grow-together-text">
+        <h3>Come with us how to grow your plants to be better and healthier</h3>
+        <p>Join us on a journey to learn the art of growing healthier and more vibrant plants. We're here to share tips and insights that will help you nurture your garden to its fullest potential.</p>
+        <button class="btn-read">Read More →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="instagram-section">
+    <h2>Follow us on Instagram</h2>
+    <div class="insta-grid">
+      <div class="insta-tile"><div class="insta-bg i1">🌿</div></div>
+      <div class="insta-tile"><div class="insta-bg i2">🌱</div></div>
+      <div class="insta-tile"><div class="insta-bg i3">🪴</div></div>
+      <div class="insta-tile"><div class="insta-bg i4">🌳</div></div>
+    </div>
+  </div>
+
+  <div class="newsletter-section">
+    <h2>Stay In The Loop With Special Offers, Plant Parenting Tips, &amp; More.</h2>
+    <p>Subscribe to our newsletter for the latest updates</p>
+    <div class="email-form">
+      <input type="email" placeholder="Email"/>
+      <button>➤</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">🌿 Plants Avenue</div>
+        <p>Caring for plants embraces your space with the wonder of living things, and nurturing plants rewards you with greenery and serenity.</p>
+        <div class="footer-contact">
+          123 Hello Street, CA 8004, LA<br/>
+          +8897880202<br/>
+          plants.ave@gmail.com
+        </div>
+        <div class="footer-socials">
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">ig</a>
+          <a class="social-btn" href="#">yt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Sale</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2024 Plants Avenue. All Rights Reserved. Design by LA
+    </div>
+  </footer>
+
+</div>
+
+<script>
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.wishlist-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      btn.textContent = btn.textContent === '♡' ? '♥' : '♡';
+      btn.style.background = btn.textContent === '♥' ? '#c85a1e' : '';
+      btn.style.color = btn.textContent === '♥' ? 'white' : '';
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Пространство – Коммерческая недвижимость</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --blue:#2563c4;
+  --blue-light:#3b7de0;
+  --sky:#dce8f5;
+  --sky-mid:#c5d8ef;
+  --white:#ffffff;
+  --off-white:#f7f9fc;
+  --text:#0f1d2e;
+  --muted:#637080;
+  --border:#e2e8f0;
+  --radius:12px;
+  --shadow:0 4px 24px rgba(15,29,46,0.09);
+  --shadow-sm:0 2px 10px rgba(15,29,46,0.07);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Manrope',sans-serif;
+  background:#b8cfe4;
+  color:var(--text);
+  line-height:1.6;
+}
+
+.site{
+  max-width:1080px;
+  margin:0 auto;
+  background:var(--off-white);
+  box-shadow:0 0 80px rgba(0,0,0,0.18);
+  overflow:hidden;
+}
+
+nav{
+  background:var(--white);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 48px;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.nav-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.nav-brand .icon{
+  width:36px;height:36px;
+  background:var(--blue);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  color:white;
+  font-size:16px;
+}
+
+.nav-brand-text .name{
+  font-size:16px;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.1;
+}
+
+.nav-brand-text .sub{
+  font-size:10px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.nav-links{
+  display:flex;
+  gap:32px;
+  list-style:none;
+}
+
+.nav-links a{
+  font-size:14px;
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:500;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--blue);}
+
+.btn-nav{
+  background:var(--white);
+  color:var(--text);
+  border:1.5px solid var(--border);
+  padding:9px 22px;
+  border-radius:8px;
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+  font-family:'Manrope',sans-serif;
+  transition:all .2s;
+}
+.btn-nav:hover{background:var(--blue);color:white;border-color:var(--blue);}
+
+.hero{
+  position:relative;
+  margin:24px 24px 0;
+  border-radius:var(--radius);
+  overflow:hidden;
+  min-height:360px;
+  display:flex;
+  align-items:flex-end;
+}
+
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#1a2f4a 0%,#1e3a5f 40%,#2a4a70 70%,#3a5a80 100%);
+}
+
+/* Building silhouette */
+.hero-building{
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:55%;
+  overflow:hidden;
+}
+
+.hero-building::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#2a4060 0%,#3a5878 40%,#4a6888 100%);
+}
+
+.hero-building::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0px,rgba(255,255,255,0.04) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0px,rgba(255,255,255,0.04) 1px,transparent 1px,transparent 50px);
+}
+
+.building-shape{
+  position:absolute;
+  inset:0;
+  clip-path:polygon(20% 0%,100% 0%,100% 100%,0% 100%);
+  background:linear-gradient(160deg,#4a6888 0%,#2a4060 60%,#1e3050 100%);
+  overflow:hidden;
+}
+
+.building-shape::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.06) 0px,rgba(255,255,255,0.06) 1px,transparent 1px,transparent 55px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0px,rgba(255,255,255,0.04) 1px,transparent 1px,transparent 45px);
+}
+
+.win-grid{
+  position:absolute;
+  top:30px;right:30px;
+  display:grid;
+  grid-template-columns:repeat(6,18px);
+  grid-template-rows:repeat(8,14px);
+  gap:6px;
+}
+.w{width:18px;height:14px;border-radius:2px;background:rgba(180,210,240,0.15);}
+.w.lit{background:rgba(200,225,255,0.35);}
+.w.lit2{background:rgba(220,235,250,0.25);}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to right,rgba(15,25,40,0.85) 0%,rgba(15,25,40,0.4) 50%,rgba(15,25,40,0) 100%);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  padding:48px 48px 52px;
+  max-width:520px;
+}
+
+.hero-content h1{
+  font-size:clamp(32px,4.5vw,50px);
+  font-weight:800;
+  color:var(--white);
+  line-height:1.1;
+  margin-bottom:12px;
+  letter-spacing:-0.5px;
+}
+
+.hero-content p{
+  font-size:15px;
+  color:rgba(255,255,255,0.72);
+  margin-bottom:32px;
+  line-height:1.6;
+}
+
+.btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--white);
+  color:var(--text);
+  padding:14px 28px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+  font-family:'Manrope',sans-serif;
+  transition:all .2s;
+  box-shadow:0 4px 16px rgba(0,0,0,0.15);
+}
+.btn-primary:hover{background:var(--blue);color:white;transform:translateY(-1px);}
+
+.about-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  padding:64px 48px;
+  align-items:start;
+  background:var(--white);
+}
+
+.about-left h2{
+  font-size:clamp(22px,3vw,30px);
+  font-weight:800;
+  margin-bottom:16px;
+  color:var(--text);
+}
+
+.about-left p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.75;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+
+.stat-val{
+  font-size:clamp(30px,4vw,44px);
+  font-weight:800;
+  color:var(--text);
+  line-height:1;
+  letter-spacing:-1px;
+  margin-bottom:4px;
+}
+
+.stat-label{
+  font-size:13px;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.logos-bar{
+  background:var(--off-white);
+  padding:28px 48px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  gap:20px;
+}
+
+.logo-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:13.5px;
+  font-weight:600;
+  opacity:0.7;
+}
+
+.logo-item .logo-icon{
+  width:28px;height:28px;
+  border-radius:6px;
+  background:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+}
+
+.catalog-section{
+  padding:64px 48px;
+  background:var(--white);
+}
+
+.catalog-header{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:48px;
+  align-items:start;
+}
+
+.catalog-header h2{
+  font-size:clamp(24px,3.5vw,36px);
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:12px;
+}
+
+.catalog-header p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.catalog-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.catalog-card{
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  cursor:pointer;
+  transition:transform .2s, box-shadow .2s;
+}
+.catalog-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+
+.catalog-img{
+  height:160px;
+  position:relative;
+  overflow:hidden;
+}
+
+.catalog-img.office{
+  background:linear-gradient(135deg,#3a5878 0%,#2a4060 100%);
+}
+.catalog-img.warehouse{
+  background:linear-gradient(135deg,#4a6070 0%,#303e4e 100%);
+}
+.catalog-img.land{
+  background:linear-gradient(135deg,#506870 0%,#384850 100%);
+}
+
+.catalog-img::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.05) 0px,rgba(255,255,255,0.05) 1px,transparent 1px,transparent 30px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.05) 0px,rgba(255,255,255,0.05) 1px,transparent 1px,transparent 25px);
+}
+
+.catalog-img-inner{
+  position:absolute;
+  inset:0;
+  display:flex;align-items:flex-end;justify-content:flex-start;
+  padding:16px;
+}
+
+.bldg{
+  display:flex;
+  align-items:flex-end;
+  gap:4px;
+}
+.bldg-block{
+  background:rgba(255,255,255,0.12);
+  border-radius:3px 3px 0 0;
+}
+
+.catalog-info{
+  padding:14px 16px;
+  background:var(--white);
+}
+
+.catalog-info h4{
+  font-size:14.5px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+
+.catalog-info span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.catalog-nav{
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+  margin-top:20px;
+}
+
+.nav-arr{
+  width:36px;height:36px;
+  border-radius:50%;
+  border:1.5px solid var(--border);
+  background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  cursor:pointer;
+  color:var(--muted);
+  transition:all .2s;
+}
+.nav-arr:hover{background:var(--blue);border-color:var(--blue);color:white;}
+
+.process-section{
+  padding:64px 48px;
+  background:var(--off-white);
+}
+
+.process-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:start;
+}
+
+.process-left h2{
+  font-size:clamp(24px,3.5vw,36px);
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.process-left p{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:28px;
+}
+
+.process-img{
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  height:280px;
+  background:linear-gradient(135deg,#2a4060 0%,#3a5878 100%);
+}
+
+.process-img::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0px,rgba(255,255,255,0.04) 1px,transparent 1px,transparent 40px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.04) 0px,rgba(255,255,255,0.04) 1px,transparent 1px,transparent 35px);
+}
+
+.proc-building{
+  position:absolute;
+  bottom:0;left:50%;
+  transform:translateX(-50%);
+  display:flex;align-items:flex-end;gap:6px;
+}
+
+.p-blk{
+  border-radius:3px 3px 0 0;
+  background:rgba(255,255,255,0.1);
+}
+
+.free-badge{
+  position:absolute;
+  top:20px;right:20px;
+  background:var(--blue);
+  color:white;
+  border-radius:50%;
+  width:80px;height:80px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.2;
+  box-shadow:0 4px 16px rgba(37,99,196,0.4);
+}
+
+.steps-list{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.step-item{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+}
+
+.step-num{
+  width:40px;height:40px;
+  border-radius:10px;
+  background:var(--white);
+  border:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+  box-shadow:var(--shadow-sm);
+}
+
+.step-text h4{
+  font-size:15px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+
+.step-text p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.reviews-section{
+  padding:64px 48px;
+  background:var(--white);
+}
+
+.reviews-section h2{
+  font-size:clamp(22px,3vw,30px);
+  font-weight:800;
+  margin-bottom:36px;
+}
+
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.review-card{
+  background:var(--off-white);
+  border-radius:var(--radius);
+  padding:24px;
+  border:1.5px solid var(--border);
+}
+
+.review-quote{
+  font-size:32px;
+  color:var(--blue);
+  font-family:serif;
+  line-height:1;
+  margin-bottom:10px;
+}
+
+.review-text{
+  font-size:13.5px;
+  color:var(--text);
+  line-height:1.7;
+  margin-bottom:18px;
+}
+
+.review-author{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.author-avatar{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#3a5878,#2a4060);
+  display:flex;align-items:center;justify-content:center;
+  color:white;
+  font-size:14px;
+  font-weight:700;
+  flex-shrink:0;
+}
+
+.author-info strong{
+  display:block;
+  font-size:13.5px;
+  font-weight:700;
+}
+
+.author-info span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.cta-section{
+  background:var(--blue);
+  padding:64px 48px;
+}
+
+.cta-section h2{
+  font-size:clamp(24px,3.5vw,36px);
+  font-weight:800;
+  color:var(--white);
+  margin-bottom:12px;
+}
+
+.cta-section p{
+  font-size:14px;
+  color:rgba(255,255,255,0.72);
+  margin-bottom:32px;
+  max-width:480px;
+  line-height:1.7;
+}
+
+.cta-form{
+  display:flex;
+  gap:12px;
+  max-width:480px;
+  flex-wrap:wrap;
+}
+
+.cta-form input{
+  flex:1;
+  min-width:200px;
+  padding:14px 18px;
+  border-radius:8px;
+  border:none;
+  font-size:14px;
+  font-family:'Manrope',sans-serif;
+  outline:none;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  border:1.5px solid rgba(255,255,255,0.25);
+}
+.cta-form input::placeholder{color:rgba(255,255,255,0.5);}
+.cta-form input:focus{background:rgba(255,255,255,0.22);border-color:rgba(255,255,255,0.5);}
+
+.btn-cta{
+  background:var(--white);
+  color:var(--blue);
+  padding:14px 28px;
+  border-radius:8px;
+  border:none;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:'Manrope',sans-serif;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.btn-cta:hover{background:var(--off-white);transform:translateY(-1px);}
+
+.cta-legal{
+  margin-top:12px;
+  font-size:11.5px;
+  color:rgba(255,255,255,0.45);
+}
+
+footer{
+  background:#0f1d2e;
+  padding:52px 48px 32px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  margin-bottom:40px;
+}
+
+.footer-brand .logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:16px;
+}
+
+.footer-brand .logo .icon{
+  width:34px;height:34px;
+  background:var(--blue);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  color:white;
+  font-size:15px;
+}
+
+.footer-brand .logo .brand-name{
+  font-size:15px;
+  font-weight:700;
+  color:white;
+}
+
+.footer-brand p{
+  font-size:13px;
+  color:rgba(255,255,255,0.4);
+  line-height:1.7;
+  max-width:220px;
+  margin-bottom:18px;
+}
+
+.footer-contact{
+  font-size:13px;
+  color:rgba(255,255,255,0.45);
+  line-height:2;
+}
+
+.footer-contact a{
+  color:rgba(255,255,255,0.6);
+  text-decoration:none;
+}
+
+.footer-col h4{
+  font-size:14px;
+  font-weight:700;
+  color:white;
+  margin-bottom:18px;
+}
+
+.footer-col ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.footer-col ul li a{
+  font-size:13px;
+  color:rgba(255,255,255,0.4);
+  text-decoration:none;
+  transition:color .2s;
+}
+.footer-col ul li a:hover{color:white;}
+
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:12px;
+  color:rgba(255,255,255,0.25);
+}
+
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .nav-links{display:none;}
+  .hero{margin:12px 12px 0;min-height:280px;}
+  .hero-content{padding:32px 24px 36px;}
+  .about-section{grid-template-columns:1fr;padding:48px 20px;gap:32px;}
+  .logos-bar{padding:20px;flex-wrap:wrap;gap:16px;}
+  .catalog-section,.process-section,.reviews-section,.cta-section,footer{padding:48px 20px;}
+  .catalog-header{grid-template-columns:1fr;}
+  .catalog-cards{grid-template-columns:1fr 1fr;}
+  .process-grid{grid-template-columns:1fr;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+}
+</style>
+</head>
+<body>
+<div class="site">
+
+  <nav>
+    <div class="nav-brand">
+      <div class="icon">П</div>
+      <div class="nav-brand-text">
+        <div class="name">Пространство</div>
+        <div class="sub">коммерческая недвижимость</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#">О нас</a></li>
+      <li><a href="#">Каталог</a></li>
+      <li><a href="#">Этапы работы</a></li>
+      <li><a href="#">Отзывы</a></li>
+      <li><a href="#">Контакты</a></li>
+    </ul>
+    <button class="btn-nav">Начать сотрудничество</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-building">
+      <div class="building-shape">
+        <div class="win-grid">
+          <div class="w lit"></div><div class="w"></div><div class="w lit2"></div><div class="w lit"></div><div class="w"></div><div class="w lit"></div>
+          <div class="w"></div><div class="w lit"></div><div class="w"></div><div class="w lit2"></div><div class="w lit"></div><div class="w"></div>
+          <div class="w lit2"></div><div class="w"></div><div class="w lit"></div><div class="w"></div><div class="w lit2"></div><div class="w lit"></div>
+          <div class="w lit"></div><div class="w lit"></div><div class="w"></div><div class="w lit"></div><div class="w"></div><div class="w lit2"></div>
+          <div class="w"></div><div class="w lit2"></div><div class="w lit"></div><div class="w"></div><div class="w lit"></div><div class="w"></div>
+          <div class="w lit"></div><div class="w"></div><div class="w lit2"></div><div class="w lit"></div><div class="w"></div><div class="w lit"></div>
+          <div class="w lit2"></div><div class="w lit"></div><div class="w"></div><div class="w lit2"></div><div class="w lit"></div><div class="w"></div>
+          <div class="w"></div><div class="w"></div><div class="w lit"></div><div class="w"></div><div class="w lit2"></div><div class="w lit"></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Недвижимость для бизнеса</h1>
+      <p>Аренда, продажа и подбор объектов — от офисов до складов</p>
+      <button class="btn-primary">Начать сотрудничество</button>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <div class="about-left">
+      <h2>О нас</h2>
+      <p>Мы — экспертное агентство коммерческой недвижимости, которое помогает бизнесу находить подходящие объекты для аренды или покупки. Предоставляем полный комплекс услуг: от подбора подходящих объектов до полного юридического сопровождения.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-val">10+</div>
+        <div class="stat-label">лет на рынке</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">1000+</div>
+        <div class="stat-label">успешных сделок</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">4000+</div>
+        <div class="stat-label">объектов в нашей базе</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">95%</div>
+        <div class="stat-label">довольных клиентов</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="logos-bar">
+    <div class="logo-item"><div class="logo-icon">⊙</div> Logoipsum</div>
+    <div class="logo-item"><div class="logo-icon">❋</div> Logoipsum</div>
+    <div class="logo-item"><div class="logo-icon">◈</div> Logoipsum</div>
+    <div class="logo-item"><div class="logo-icon">⬡</div> Logoipsum</div>
+    <div class="logo-item"><div class="logo-icon">◎</div> Logoipsum</div>
+  </div>
+
+  <div class="catalog-section">
+    <div class="catalog-header">
+      <div>
+        <h2>Каталог объектов</h2>
+        <p>Широкий выбор недвижимости для вашего бизнеса</p>
+      </div>
+      <div class="catalog-cards">
+        <div class="catalog-card">
+          <div class="catalog-img office">
+            <div class="catalog-img-inner">
+              <div class="bldg">
+                <div class="bldg-block" style="width:18px;height:60px;"></div>
+                <div class="bldg-block" style="width:28px;height:90px;"></div>
+                <div class="bldg-block" style="width:22px;height:70px;"></div>
+                <div class="bldg-block" style="width:16px;height:50px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-info">
+            <h4>Офисные помещения</h4>
+            <span>4000+ объектов</span>
+          </div>
+        </div>
+        <div class="catalog-card">
+          <div class="catalog-img warehouse">
+            <div class="catalog-img-inner">
+              <div class="bldg">
+                <div class="bldg-block" style="width:50px;height:40px;"></div>
+                <div class="bldg-block" style="width:30px;height:55px;"></div>
+                <div class="bldg-block" style="width:40px;height:35px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-info">
+            <h4>Складские помещения</h4>
+            <span>1000+ объектов</span>
+          </div>
+        </div>
+        <div class="catalog-card">
+          <div class="catalog-img land">
+            <div class="catalog-img-inner">
+              <div class="bldg">
+                <div class="bldg-block" style="width:20px;height:30px;"></div>
+                <div class="bldg-block" style="width:30px;height:48px;"></div>
+                <div class="bldg-block" style="width:18px;height:25px;"></div>
+                <div class="bldg-block" style="width:24px;height:38px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="catalog-info">
+            <h4>Земельные участки</h4>
+            <span>2000+ объектов</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="catalog-nav">
+      <button class="nav-arr">‹</button>
+      <button class="nav-arr">›</button>
+    </div>
+  </div>
+
+  <div class="process-section">
+    <div class="process-grid">
+      <div class="process-left">
+        <h2>Как мы работаем</h2>
+        <p>Мы сделали процесс работы с нами максимально простым и прозрачным</p>
+        <div class="process-img">
+          <div class="proc-building">
+            <div class="p-blk" style="width:30px;height:120px;"></div>
+            <div class="p-blk" style="width:50px;height:180px;"></div>
+            <div class="p-blk" style="width:38px;height:140px;"></div>
+            <div class="p-blk" style="width:24px;height:90px;"></div>
+          </div>
+          <div class="free-badge">Бесплатная<br/>консультация</div>
+        </div>
+      </div>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">📋</div>
+          <div class="step-text">
+            <h4>Консультация и анализ потребностей</h4>
+            <p>На этом этапе мы определяем, какой тип недвижимости вам нужен</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">🔍</div>
+          <div class="step-text">
+            <h4>Поиск и подбор объектов</h4>
+            <p>Предлагаем только проверенные объекты, соответствующие вашему бюджету и целям</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">🏢</div>
+          <div class="step-text">
+            <h4>Просмотр и оценка недвижимости</h4>
+            <p>Организуем просмотр объекта, предоставляем полную информацию о недвижимости</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">📄</div>
+          <div class="step-text">
+            <h4>Проверка и подготовка документов</h4>
+            <p>Проводим всестороннюю проверку всех документов и прав собственности</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">🤝</div>
+          <div class="step-text">
+            <h4>Сопровождение сделки</h4>
+            <p>Оказываем поддержку в заключении договора и сопровождаем на всех этапах</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <h2>Что о нас говорят клиенты</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-quote">❝</div>
+        <p class="review-text">Команда оставила приятное впечатление своим профессиональным подходом, доброжелательностью и готовностью помочь. Обязательно продолжу работу с вами в будущем.</p>
+        <div class="review-author">
+          <div class="author-avatar">Е</div>
+          <div class="author-info">
+            <strong>Екатерина Ильина</strong>
+            <span>Предприниматель</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">❝</div>
+        <p class="review-text">Нашли для нас идеальный офис за две недели. Юридическое сопровождение было на высшем уровне — никаких сюрпризов при подписании договора.</p>
+        <div class="review-author">
+          <div class="author-avatar">А</div>
+          <div class="author-info">
+            <strong>Александр Петров</strong>
+            <span>Директор компании</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>Давайте обсудим сотрудничество!</h2>
+    <p>Если у вас есть вопрос, предложение — мы дадим максимально честный ответ. Мы свяжемся с вами в ближайшее время.</p>
+    <div class="cta-form">
+      <input type="text" placeholder="Ваше имя"/>
+      <input type="tel" placeholder="Телефон"/>
+      <button class="btn-cta">Отправить заявку</button>
+    </div>
+    <p class="cta-legal">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="icon">П</div>
+          <div class="brand-name">Пространство</div>
+        </div>
+        <p>Экспертное агентство коммерческой недвижимости. Помогаем вашему бизнесу найти идеальный объект.</p>
+        <div class="footer-contact">
+          +7 (927) 534-89-76<br/>
+          г. Самара<br/>
+          ул. Коммунистическая, 53<br/>
+          <a href="mailto:prostranstvo@gmail.com">prostranstvo@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Главная</h4>
+        <ul>
+          <li><a href="#">О нас</a></li>
+          <li><a href="#">Каталог</a></li>
+          <li><a href="#">Блог</a></li>
+          <li><a href="#">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#">Аренда</a></li>
+          <li><a href="#">Продажа</a></li>
+          <li><a href="#">Подбор объектов</a></li>
+          <li><a href="#">Сопровождение</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Отзывы</h4>
+        <ul>
+          <li><a href="#">Этапы работы</a></li>
+          <li><a href="#">Партнёры</a></li>
+          <li><a href="#">Вакансии</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Пространство. Все права защищены.</span>
+      <span>Политика конфиденциальности</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.nav-arr').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.style.transform = 'scale(0.9)';
+      setTimeout(() => btn.style.transform = '', 150);
+    });
+  });
+</script>
+</body>
+</html>

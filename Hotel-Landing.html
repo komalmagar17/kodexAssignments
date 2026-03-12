@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hotel – Exclusive Boutique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --navy:#1b2a40;
+  --navy-light:#253650;
+  --navy-mid:#1e3254;
+  --accent:#c8e04a;
+  --accent-dark:#a8c030;
+  --white:#ffffff;
+  --off-white:#f4f6f9;
+  --light:#e8ecf2;
+  --text:#1b2a40;
+  --muted:#7a8899;
+  --border:#dde3ec;
+  --radius:14px;
+  --shadow:0 8px 40px rgba(27,42,64,0.10);
+  --shadow-sm:0 4px 18px rgba(27,42,64,0.08);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Jost',sans-serif;
+  background:#dce3ed;
+  color:var(--text);
+  line-height:1.6;
+}
+
+.site{
+  max-width:1060px;
+  margin:0 auto;
+  background:var(--white);
+  box-shadow:0 0 80px rgba(27,42,64,0.18);
+}
+
+nav{
+  position:absolute;
+  top:0;left:0;right:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:22px 40px;
+}
+
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;
+  font-weight:700;
+  color:var(--white);
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.nav-links a{
+  color:rgba(255,255,255,0.78);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:400;
+  letter-spacing:0.5px;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--white);}
+
+.nav-signup{
+  background:transparent;
+  border:1.5px solid rgba(255,255,255,0.5);
+  color:var(--white);
+  padding:8px 20px;
+  border-radius:50px;
+  font-size:12px;
+  font-family:'Jost',sans-serif;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .25s;
+}
+.nav-signup:hover{background:var(--accent);border-color:var(--accent);color:var(--navy);}
+
+.hero{
+  position:relative;
+  min-height:420px;
+  background:linear-gradient(125deg,#0f1e35 0%,#1b3156 45%,#1e3f6e 80%,#26507e 100%);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+}
+
+.hero-bg-decor{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 50% 70% at 75% 30%, rgba(42,80,130,0.6) 0%,transparent 70%),
+    radial-gradient(ellipse 30% 50% at 90% 60%, rgba(255,255,255,0.04) 0%,transparent 60%);
+}
+
+.hero-room-img{
+  position:absolute;
+  right:0;top:0;bottom:0;
+  width:55%;
+  background:
+    linear-gradient(to left,rgba(11,20,38,0) 0%,rgba(11,20,38,0.7) 100%),
+    linear-gradient(150deg,#2a4a70 0%,#1a3358 40%,#0f2040 100%);
+  overflow:hidden;
+}
+
+.hero-room-img::before{
+  content:'';
+  position:absolute;
+  bottom:60px;left:30px;right:20px;
+  height:130px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.9) 0%,rgba(230,235,245,0.85) 100%);
+  border-radius:12px 12px 0 0;
+  box-shadow:0 -10px 40px rgba(255,255,255,0.15);
+}
+
+.hero-room-img::after{
+  content:'';
+  position:absolute;
+  bottom:170px;left:60px;right:60px;
+  height:40px;
+  background:rgba(255,255,255,0.5);
+  border-radius:50%;
+  filter:blur(20px);
+}
+
+/* Lamp shape */
+.lamp-shape{
+  position:absolute;
+  right:180px;top:40px;
+  width:18px;
+  height:200px;
+  background:rgba(200,210,230,0.3);
+  border-radius:2px;
+}
+.lamp-shape::before{
+  content:'';
+  position:absolute;
+  top:-30px;left:-30px;
+  width:78px;height:80px;
+  background:linear-gradient(180deg,rgba(220,225,235,0.7),rgba(190,200,220,0.4));
+  clip-path:polygon(30% 0%,70% 0%,100% 100%,0% 100%);
+  border-radius:4px;
+}
+.lamp-shape::after{
+  content:'';
+  position:absolute;
+  top:-14px;left:-20px;
+  width:58px;height:16px;
+  background:rgba(210,220,235,0.5);
+  border-radius:4px;
+}
+
+.hero-text{
+  position:relative;
+  z-index:10;
+  padding:0 40px 0;
+  max-width:380px;
+  padding-top:90px;
+  padding-bottom:24px;
+}
+
+.hero-text h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,5vw,54px);
+  font-weight:600;
+  color:var(--white);
+  line-height:1.1;
+  letter-spacing:-0.5px;
+  margin-bottom:8px;
+}
+
+.hero-text .tagline{
+  font-size:12px;
+  color:rgba(255,255,255,0.55);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.hero-socials{
+  display:flex;
+  gap:10px;
+}
+
+.hero-socials a{
+  width:28px;height:28px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.7);
+  font-size:11px;
+  text-decoration:none;
+  transition:all .2s;
+}
+.hero-socials a:hover{background:rgba(255,255,255,0.12);color:white;}
+
+/* ─── BOOKING BAR ─── */
+.booking-bar{
+  background:var(--navy);
+  padding:18px 40px;
+  display:flex;
+  align-items:center;
+  gap:0;
+}
+
+.booking-field{
+  flex:1;
+  padding:0 24px 0 0;
+  border-right:1px solid rgba(255,255,255,0.12);
+  margin-right:24px;
+}
+.booking-field:last-of-type{border-right:none;margin-right:0;}
+
+.booking-field label{
+  display:block;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:rgba(255,255,255,0.45);
+  margin-bottom:4px;
+}
+
+.booking-field .val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  font-weight:600;
+  color:var(--white);
+  display:flex;
+  align-items:baseline;
+  gap:6px;
+}
+
+.booking-field .val .unit{
+  font-size:11px;
+  font-family:'Jost',sans-serif;
+  color:rgba(255,255,255,0.5);
+  font-weight:300;
+}
+
+.booking-field .val .sub{
+  font-size:11px;
+  font-family:'Jost',sans-serif;
+  color:rgba(255,255,255,0.55);
+  font-weight:300;
+}
+
+.counter-btns{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.counter-btns button{
+  width:22px;height:22px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.25);
+  background:transparent;
+  color:rgba(255,255,255,0.7);
+  font-size:14px;
+  line-height:1;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.counter-btns button:hover{background:rgba(255,255,255,0.1);}
+
+.counter-btns .count{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-weight:600;
+  color:white;
+  min-width:14px;
+  text-align:center;
+}
+
+.btn-check{
+  background:var(--accent);
+  color:var(--navy);
+  border:none;
+  padding:14px 28px;
+  border-radius:50px;
+  font-size:11px;
+  font-family:'Jost',sans-serif;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .2s, transform .15s;
+  margin-left:24px;
+}
+.btn-check:hover{background:var(--accent-dark);transform:translateY(-1px);}
+
+section{padding:72px 40px;}
+
+.section-icon{
+  font-size:28px;
+  margin-bottom:16px;
+  display:block;
+  opacity:0.7;
+}
+
+.about-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+  padding:72px 40px;
+  background:var(--white);
+}
+
+
+.about-left h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,3.5vw,38px);
+  font-weight:600;
+  line-height:1.2;
+  margin-bottom:14px;
+  color:var(--text);
+}
+
+.about-left p{
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:24px;
+  max-width:300px;
+}
+
+.btn-outline{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1.5px solid var(--border);
+  color:var(--text);
+  padding:10px 22px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  text-decoration:none;
+  cursor:pointer;
+  background:none;
+  font-family:'Jost',sans-serif;
+  transition:all .2s;
+}
+.btn-outline:hover{background:var(--navy);color:white;border-color:var(--navy);}
+
+.video-card{
+  background:var(--light);
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+
+.video-card-img{
+  width:100%;
+  height:200px;
+  background:linear-gradient(135deg,#1a3560 0%,#2a5090 50%,#1e4070 100%);
+  position:relative;
+  overflow:hidden;
+}
+
+.video-card-img::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(180deg,#1a4070 0%,#2a6090 40%,#1e3860 100%);
+}
+
+.video-card-img::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:50%;
+  background:linear-gradient(180deg,transparent,rgba(10,25,50,0.5));
+}
+
+.building{
+  position:absolute;
+  bottom:20px;
+  left:50%;transform:translateX(-50%);
+  width:160px;height:100px;
+  background:rgba(255,255,255,0.08);
+  border-radius:4px 4px 0 0;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:repeat(4,1fr);
+  gap:4px;
+  padding:8px;
+}
+
+.win{
+  background:rgba(255,255,255,0.15);
+  border-radius:2px;
+}
+.win.lit{background:rgba(255,220,80,0.35);}
+
+.price-badge{
+  position:absolute;
+  bottom:16px;right:16px;
+  background:var(--white);
+  border-radius:12px;
+  padding:10px 16px;
+  box-shadow:0 4px 16px rgba(27,42,64,0.15);
+}
+
+.price-badge .price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--navy);
+}
+
+.price-badge .price sup{font-size:13px;vertical-align:super;}
+.price-badge .label{font-size:10px;color:var(--muted);letter-spacing:0.5px;}
+
+.mini-chart{
+  display:flex;
+  align-items:flex-end;
+  gap:3px;
+  margin-top:6px;
+}
+
+.mini-chart .bar{
+  width:6px;
+  background:var(--accent);
+  border-radius:2px;
+  opacity:0.8;
+}
+
+.video-card-footer{
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.play-btn{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  color:white;
+  font-size:12px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.video-label{font-size:12px;color:var(--muted);}
+.video-label strong{display:block;color:var(--text);font-weight:500;}
+
+.wellness-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+  padding:72px 40px;
+  background:var(--off-white);
+}
+
+.spa-card{
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:var(--shadow);
+}
+
+.spa-img{
+  height:240px;
+  background:linear-gradient(135deg,#c9a882 0%,#b08862 50%,#9a7248 100%);
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.spa-img::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 40% 60%, rgba(180,130,80,0.6) 0%,transparent 60%),
+    linear-gradient(135deg, #d4a882 0%,#b88858 100%);
+}
+
+.spa-dots{
+  position:absolute;
+  right:-10px;top:20px;
+  display:grid;
+  grid-template-columns:repeat(5,8px);
+  gap:6px;
+}
+
+.spa-dots span{
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--navy);
+  opacity:0.12;
+}
+
+.spa-footer{
+  background:var(--white);
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.spa-avatar{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#b08862,#d4a882);
+  flex-shrink:0;
+}
+
+.spa-info{font-size:12px;color:var(--muted);}
+.spa-info strong{display:block;font-size:13px;color:var(--text);font-weight:500;}
+
+.wellness-right h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,3.5vw,38px);
+  font-weight:600;
+  line-height:1.2;
+  margin-bottom:14px;
+}
+
+.wellness-right p{
+  font-size:13.5px;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:24px;
+}
+
+.restaurant-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:48px;
+  align-items:center;
+  padding:72px 40px;
+  background:var(--white);
+}
+
+.restaurant-right h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,3.5vw,38px);
+  font-weight:600;
+  line-height:1.2;
+  margin-bottom:14px;
+}
+.restaurant-right p{
+  font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:24px;
+}
+
+.food-card{
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  position:relative;
+}
+
+.food-img{
+  height:220px;
+  background:linear-gradient(135deg,#3a4a5e 0%,#2a3a50 100%);
+  position:relative;
+  overflow:hidden;
+}
+
+.food-img::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#4a5a70 0%,#2a3a54 100%);
+}
+
+.food-img::after{
+  content:'';
+  position:absolute;
+  bottom:20px;left:50%;transform:translateX(-50%);
+  width:140px;height:80px;
+  background:rgba(255,255,255,0.06);
+  border-radius:8px;
+}
+
+.pendant{
+  position:absolute;
+  background:rgba(255,230,150,0.25);
+  border-radius:50% 50% 40% 40%;
+}
+
+.food-price-badge{
+  position:absolute;
+  bottom:14px;left:14px;
+  background:var(--white);
+  border-radius:10px;
+  padding:8px 14px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;
+  font-weight:700;
+  color:var(--navy);
+  box-shadow:0 4px 14px rgba(0,0,0,0.12);
+}
+
+.food-price-badge .plabel{
+  font-size:9px;
+  font-family:'Jost',sans-serif;
+  color:var(--muted);
+  font-weight:400;
+  display:block;
+  letter-spacing:0.5px;
+}
+
+.location-pin{
+  position:absolute;
+  bottom:14px;right:14px;
+  width:32px;height:32px;
+  background:var(--navy);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent);
+  font-size:14px;
+}
+
+.advantages-section{
+  background:var(--off-white);
+  padding:72px 40px;
+}
+
+.advantages-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3.5vw,40px);
+  font-weight:600;
+  text-align:center;
+  margin-bottom:48px;
+  color:var(--text);
+}
+
+.advantages-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.adv-card{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow-sm);
+}
+
+.adv-card.featured{
+  background:var(--navy);
+  color:var(--white);
+}
+
+.adv-img{
+  width:100%;
+  height:110px;
+  border-radius:10px;
+  margin-bottom:14px;
+  overflow:hidden;
+  position:relative;
+}
+
+.adv-img.wifi-img{
+  background:linear-gradient(135deg,#d0d8e8 0%,#b8c4d8 100%);
+}
+
+.adv-img.wifi-img::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 40% 60%, rgba(255,255,255,0.6) 0%,transparent 50%),
+    linear-gradient(135deg,#c0cce0,#a0b0c8);
+}
+
+.wifi-dots{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-55%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+
+.wifi-arc{
+  border-radius:50%;
+  border:2.5px solid rgba(27,42,64,0.25);
+  border-bottom-color:transparent;
+  border-left-color:transparent;
+  transform:rotate(45deg);
+}
+
+.adv-icon{
+  font-size:22px;
+  margin-bottom:10px;
+  display:block;
+}
+
+.adv-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.adv-card.featured .adv-title{color:var(--white);}
+
+.adv-text{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.65;
+}
+
+.adv-card.featured .adv-text{color:rgba(255,255,255,0.6);}
+
+.adv-small-cards{
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+.adv-small{
+  flex:1;
+  background:var(--navy-mid);
+  border-radius:8px;
+  padding:12px;
+  color:var(--white);
+}
+
+.adv-small .icon{font-size:16px;margin-bottom:6px;display:block;}
+.adv-small .title{font-size:12px;font-weight:500;}
+.adv-small .desc{font-size:10.5px;color:rgba(255,255,255,0.55);margin-top:4px;line-height:1.4;}
+
+.rooms-section{
+  padding:72px 40px;
+  background:var(--white);
+}
+
+.rooms-section h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(26px,3.5vw,38px);
+  font-weight:600;
+  margin-bottom:36px;
+}
+
+.rooms-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.room-card{
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:transform .2s, box-shadow .2s;
+}
+.room-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+
+.room-card.highlighted{
+  background:var(--navy);
+  color:var(--white);
+}
+
+.room-img{
+  height:160px;
+  position:relative;
+  overflow:hidden;
+}
+
+.room-img.classic{
+  background:linear-gradient(135deg,#c0ccd8 0%,#90a0b4 100%);
+}
+
+.room-img.double{
+  background:linear-gradient(135deg,#d4c8b8 0%,#b0a090 100%);
+}
+
+.room-img.super{
+  background:linear-gradient(135deg,#b8c4d0 0%,#8898a8 100%);
+}
+
+.room-img::before{
+  content:'';
+  position:absolute;
+  bottom:16px;left:50%;transform:translateX(-50%);
+  width:80%;height:50px;
+  background:rgba(255,255,255,0.4);
+  border-radius:6px 6px 0 0;
+}
+
+.room-img::after{
+  content:'';
+  position:absolute;
+  bottom:55px;left:50%;transform:translateX(-50%);
+  width:60%;height:22px;
+  background:rgba(255,255,255,0.5);
+  border-radius:4px;
+}
+
+.room-from-badge{
+  position:absolute;
+  top:12px;left:12px;
+  background:var(--white);
+  color:var(--navy);
+  font-size:10px;
+  font-weight:600;
+  padding:4px 10px;
+  border-radius:50px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.room-card.highlighted .room-from-badge{
+  background:rgba(255,255,255,0.15);
+  color:var(--white);
+}
+
+.room-body{
+  padding:16px 18px 20px;
+  background:var(--white);
+}
+
+.room-card.highlighted .room-body{
+  background:var(--navy);
+}
+
+.room-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:6px;
+  color:var(--text);
+}
+
+.room-card.highlighted .room-name{color:var(--white);}
+
+.room-desc{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.55;
+  margin-bottom:16px;
+}
+
+.room-card.highlighted .room-desc{color:rgba(255,255,255,0.55);}
+
+.btn-book{
+  display:inline-block;
+  padding:9px 20px;
+  border-radius:50px;
+  font-size:11px;
+  font-weight:600;
+  font-family:'Jost',sans-serif;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  cursor:pointer;
+  border:none;
+  transition:all .2s;
+}
+
+.btn-book.dark{background:var(--navy);color:var(--white);}
+.btn-book.dark:hover{opacity:0.85;}
+.btn-book.green{background:var(--accent);color:var(--navy);}
+.btn-book.green:hover{background:var(--accent-dark);}
+
+.stats-footer{
+  background:var(--navy);
+  padding:52px 40px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  text-align:center;
+}
+
+
+.circle-wrap{
+  width:80px;height:80px;
+  position:relative;
+  margin:0 auto 14px;
+}
+
+.circle-wrap svg{
+  width:80px;height:80px;
+  transform:rotate(-90deg);
+}
+
+.circle-wrap circle.track{
+  fill:none;
+  stroke:rgba(255,255,255,0.1);
+  stroke-width:4;
+}
+
+.circle-wrap circle.progress{
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:4;
+  stroke-linecap:round;
+  transition:stroke-dashoffset 1s ease;
+}
+
+.circle-val{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--white);
+}
+
+.stat-name{
+  font-size:12px;
+  color:rgba(255,255,255,0.5);
+  letter-spacing:0.5px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  nav{padding:18px 20px;}
+  .nav-links{display:none;}
+  .hero-text{padding:80px 20px 20px;max-width:100%;}
+  .booking-bar{flex-wrap:wrap;padding:16px 20px;gap:12px;}
+  .booking-field{flex:1 1 40%;min-width:120px;}
+  .btn-check{width:100%;}
+  section{padding:48px 20px;}
+  .about-section,.wellness-section,.restaurant-section{grid-template-columns:1fr;gap:32px;padding:48px 20px;}
+  .advantages-grid{grid-template-columns:1fr;}
+  .rooms-grid{grid-template-columns:1fr;}
+  .stats-footer{grid-template-columns:repeat(2,1fr);padding:40px 20px;}
+}
+</style>
+</head>
+<body>
+<div class="site">
+
+  <nav>
+    <div class="nav-logo">HOTEL</div>
+    <ul class="nav-links">
+      <li><a href="#">About</a></li>
+      <li><a href="#">Service</a></li>
+      <li><a href="#">Rooms</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="nav-signup">Sign Up</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg-decor"></div>
+    <div class="hero-room-img">
+      <div class="lamp-shape"></div>
+    </div>
+
+    <div class="hero-text">
+      <h1>Exclusive Boutique Hotel</h1>
+      <p class="tagline">Luxury Boutique Hotel</p>
+      <div class="hero-socials">
+        <a href="#">f</a>
+        <a href="#">t</a>
+        <a href="#">in</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-bar">
+    <div class="booking-field">
+      <label>Arrival</label>
+      <div class="val">
+        18 <span class="unit">Oct, 2019</span><span class="sub"> ▼</span>
+      </div>
+    </div>
+    <div class="booking-field">
+      <label>Departure</label>
+      <div class="val">
+        19 <span class="unit">Oct, 2019</span><span class="sub"> ▼</span>
+      </div>
+    </div>
+    <div class="booking-field">
+      <label>Adults</label>
+      <div class="counter-btns">
+        <button>−</button>
+        <span class="count">2</span>
+        <button>+</button>
+      </div>
+    </div>
+    <div class="booking-field">
+      <label>Children</label>
+      <div class="counter-btns">
+        <button>−</button>
+        <span class="count">0</span>
+        <button>+</button>
+      </div>
+    </div>
+    <button class="btn-check">Check Availability</button>
+  </div>
+
+  <div class="about-section">
+    <div class="about-left">
+      <span class="section-icon">🛎️</span>
+      <h2>Luxury Plaza Hotel for You</h2>
+      <p>Lorem ipsum has power to raise and purify our thoughts like a strain of sacred music, or a passage from the greater poets.</p>
+      <button class="btn-outline">About Us</button>
+    </div>
+    <div class="video-card">
+      <div class="video-card-img">
+        <div class="building">
+          <div class="win lit"></div><div class="win"></div><div class="win lit"></div><div class="win"></div><div class="win lit"></div><div class="win"></div>
+          <div class="win"></div><div class="win lit"></div><div class="win"></div><div class="win lit"></div><div class="win"></div><div class="win lit"></div>
+          <div class="win lit"></div><div class="win"></div><div class="win lit"></div><div class="win"></div><div class="win"></div><div class="win lit"></div>
+          <div class="win"></div><div class="win lit"></div><div class="win lit"></div><div class="win"></div><div class="win lit"></div><div class="win"></div>
+        </div>
+      </div>
+      <div class="price-badge">
+        <div class="price"><sup>$</sup>92</div>
+        <div class="label">Guests/Booking</div>
+        <div class="mini-chart">
+          <div class="bar" style="height:8px"></div>
+          <div class="bar" style="height:14px"></div>
+          <div class="bar" style="height:10px"></div>
+          <div class="bar" style="height:18px"></div>
+          <div class="bar" style="height:12px"></div>
+          <div class="bar" style="height:20px"></div>
+          <div class="bar" style="height:15px"></div>
+        </div>
+      </div>
+      <div class="video-card-footer">
+        <div class="play-btn">▶</div>
+        <div class="video-label">
+          <strong>Play Video</strong>
+          First
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wellness-section">
+    <div class="spa-card">
+      <div class="spa-img">
+        <div class="spa-dots">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="spa-footer">
+        <div class="spa-avatar"></div>
+        <div class="spa-info">
+          <strong>+ $189</strong>
+          Additional Price
+        </div>
+      </div>
+    </div>
+    <div class="wellness-right">
+      <span class="section-icon">🏆</span>
+      <h2>Wellness &amp; Spa</h2>
+      <p>Raise and purify our thoughts like a strain of a little suite, or a passage from the greater poets.</p>
+      <button class="btn-outline">Explore</button>
+    </div>
+  </div>
+
+  <div class="restaurant-section">
+    <div class="restaurant-right">
+      <span class="section-icon">☕</span>
+      <h2>Restaurants &amp; Bars</h2>
+      <p>Lorem ipsum has power to raise and purify our thoughts like a strain of sacred music.</p>
+      <button class="btn-outline">Reserve a Table</button>
+    </div>
+    <div class="food-card">
+      <div class="food-img">
+        <div class="pendant" style="width:50px;height:60px;top:0;left:30%;opacity:0.5;"></div>
+        <div class="pendant" style="width:40px;height:50px;top:0;left:55%;opacity:0.4;"></div>
+        <div class="pendant" style="width:35px;height:45px;top:0;left:72%;opacity:0.35;"></div>
+      </div>
+      <div class="food-price-badge">
+        + $20
+        <span class="plabel">Local Price</span>
+      </div>
+      <div class="location-pin">📍</div>
+    </div>
+  </div>
+
+  <div class="advantages-section">
+    <h2>Advantages</h2>
+    <div class="advantages-grid">
+
+      <div class="adv-card">
+        <div class="adv-img wifi-img">
+          <div class="wifi-dots">
+            <div class="wifi-arc" style="width:44px;height:44px;"></div>
+            <div class="wifi-arc" style="width:28px;height:28px;"></div>
+            <div class="wifi-arc" style="width:14px;height:14px;"></div>
+            <div style="width:6px;height:6px;border-radius:50%;background:rgba(27,42,64,0.3);"></div>
+          </div>
+        </div>
+        <div class="adv-title">Free Wi-Fi</div>
+        <div class="adv-text">Lorem ipsum has power to raise and purify our thoughts like a strain of sacred music, or a passage.</div>
+      </div>
+
+      <div class="adv-card featured">
+        <span class="adv-icon">🎭</span>
+        <div class="adv-title">Special Events</div>
+        <div class="adv-text">Lorem ipsum has power to raise and purify our thoughts like a strain of sacred music, or a passage from the greater poets.</div>
+        <div class="adv-small-cards">
+          <div class="adv-small">
+            <span class="icon">💰</span>
+            <div class="title">Best Price</div>
+            <div class="desc">Power to raise and purify our thoughts like a strain.</div>
+          </div>
+          <div class="adv-small">
+            <span class="icon">📋</span>
+            <div class="title">Free Cancellation</div>
+            <div class="desc">Like a strain of sacred music, or a little portion.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="adv-card" style="display:flex;flex-direction:column;justify-content:center;gap:16px;">
+        <div>
+          <span class="adv-icon">🏊</span>
+          <div class="adv-title">Pool Access</div>
+          <div class="adv-text">Complimentary access to our heated rooftop pool with panoramic city views.</div>
+        </div>
+        <div>
+          <span class="adv-icon">🍳</span>
+          <div class="adv-title">Breakfast Included</div>
+          <div class="adv-text">Start every morning with our chef-prepared continental or full breakfast.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="rooms-section">
+    <h2>Rooms</h2>
+    <div class="rooms-grid">
+
+      <div class="room-card">
+        <div class="room-img classic">
+          <div class="room-from-badge">From $90</div>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Classic Room</div>
+          <div class="room-desc">Lorem ipsum has power to raise thoughts like a strain of music.</div>
+          <button class="btn-book dark">Book Now</button>
+        </div>
+      </div>
+
+      <div class="room-card highlighted">
+        <div class="room-img double">
+          <div class="room-from-badge">From $139</div>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Double Room</div>
+          <div class="room-desc">Lorem ipsum has power to raise and purify our thoughts like strain.</div>
+          <button class="btn-book green">Book Now</button>
+        </div>
+      </div>
+
+      <div class="room-card">
+        <div class="room-img super">
+          <div class="room-from-badge">From $299</div>
+        </div>
+        <div class="room-body">
+          <div class="room-name">Super Room</div>
+          <div class="room-desc">Your uniquely our thoughts like a strain of professions in a grotto.</div>
+          <button class="btn-book dark">Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="stats-footer">
+
+    <div class="stat-item">
+      <div class="circle-wrap">
+        <svg viewBox="0 0 80 80">
+          <circle class="track" cx="40" cy="40" r="34"/>
+          <circle class="progress" cx="40" cy="40" r="34"
+            stroke-dasharray="213.6"
+            stroke-dashoffset="56"/>
+        </svg>
+        <div class="circle-val">73</div>
+      </div>
+      <div class="stat-name">Super Suites</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="circle-wrap">
+        <svg viewBox="0 0 80 80">
+          <circle class="track" cx="40" cy="40" r="34"/>
+          <circle class="progress" cx="40" cy="40" r="34"
+            stroke-dasharray="213.6"
+            stroke-dashoffset="90"/>
+        </svg>
+        <div class="circle-val">42</div>
+      </div>
+      <div class="stat-name">Years of Experience</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="circle-wrap">
+        <svg viewBox="0 0 80 80">
+          <circle class="track" cx="40" cy="40" r="34"/>
+          <circle class="progress" cx="40" cy="40" r="34"
+            stroke-dasharray="213.6"
+            stroke-dashoffset="107"/>
+        </svg>
+        <div class="circle-val">50</div>
+      </div>
+      <div class="stat-name">Family Rooms</div>
+    </div>
+
+    <div class="stat-item">
+      <div class="circle-wrap">
+        <svg viewBox="0 0 80 80">
+          <circle class="track" cx="40" cy="40" r="34"/>
+          <circle class="progress" cx="40" cy="40" r="34"
+            stroke-dasharray="213.6"
+            stroke-dashoffset="2"/>
+        </svg>
+        <div class="circle-val">99</div>
+      </div>
+      <div class="stat-name">Hotel Personal</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.counter-btns').forEach(wrap => {
+    const [minus, , plus] = wrap.querySelectorAll('button, .count, button');
+    const countEl = wrap.querySelector('.count');
+    wrap.querySelectorAll('button').forEach((btn, i) => {
+      btn.addEventListener('click', () => {
+        let v = parseInt(countEl.textContent);
+        if (i === 0) v = Math.max(0, v - 1);
+        else v = Math.min(20, v + 1);
+        countEl.textContent = v;
+      });
+    });
+  });
+
+  document.querySelectorAll('.toggle').forEach(t => {
+    t.addEventListener('click', () => t.classList.toggle('on'));
+  });
+</script>
+</body>
+</html>
